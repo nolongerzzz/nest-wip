@@ -1,0 +1,42 @@
+# Wave overhang tests (2026-12-03)
+
+The owner's first wave print (docs/SLICER.md "Wave overhangs") held flat; these shorten the post right
+down and make the overhang the subject. `python3 make.py` writes them.
+
+| File | Shape | What it asks |
+|---|---|---|
+| `wave_reach_10/20/30/40.stl` | an L side-on: post 6 mm thick, 20 mm wide, 5 mm tall; a 2 mm plate straight out 10 / 20 / 30 / 40 mm | how far the straight fronts reach before the tip sags |
+| `wave_stairs.stl` | a floating staircase side-on: the same post, three 2 mm steps each 10 mm out (36 mm in all, 17 mm tall), each standing on a 5 mm riser built on the outer half of the step below | adhesion, and building up on a floating cantilever: each step a wave grown from a riser that stands on a wave |
+| `wave_mushroom.stl` | a 12 mm round post 5 mm tall under a 36 mm square plate 2 mm thick | the fronts as rings, out to about 19 mm at the corners |
+
+NSO, A1 mini PLA, Wave overhangs on (0.35 / 0.15 / 2 mm/s / 100 %): the wave layer alone takes about
+20 min for the 40 mm reach, 29 min for the mushroom, 5 min each for the stairs' three (33 min in all); the rest of each piece minutes.
+
+Measure: calipers on the plate at the post and at the tip (a sag shows as a thicker tip, the top
+being levelled by the layers over it); the underside, straight on.
+
+## The band alone (2026-12-05)
+
+The 30 mm cap band on `wave_reach_30_thin` laid dead flat; what pulled it was everything laid over it. These make the overhang one layer
+(0.2 mm) - the wave and nothing on it - to map how far, and in what shapes, the band holds on its own. Every post 5 mm tall.
+
+Settings for all: Wave overhangs on, **Wave cap** on, outline off, 0.35 / 0.15, fan 30, Timelapse & clog-check blocks off. Wave layer
+times at 2 mm/s (A1 mini):
+
+| File | What it asks | Extra settings | Wave layer |
+|---|---|---|---|
+| `band_reach_40/50/60.stl` | how far the straight band reaches (30 held) | - | 21 / 26 / 31 min |
+| `band_wide_30x40.stl` | 30 mm out, strands twice as long (40 mm): does each strand's longer cooling matter | - | 33 min |
+| `band_round.stl` | a 12 mm round post, a disc 15 mm out all round: the cap and the fronts as rings | - | 32 min |
+| `band_corner_out.stl` | a 10 mm square post, the band out 15 mm on two sides and round the corner between | - | 8 min |
+| `band_corner_in.stl` | the notch of an L-shaped post filled: fronts from two edges meeting in the corner | - | 9 min |
+| `band_join_2/4/8/16.stl` | MID-AIR WELD, short contacts first: two posts G mm apart, a band grown from both, meeting in the middle | Wave instead of bridges on | 6 (2 mm) to 13 (16 mm) |
+| `band_span_2/4/8/16.stl` | ONE-SIDED SPAN: a 6 mm column and a 3 mm one G mm apart; the band starts at the big column and carries on across the gap and over the small one | Wave instead of bridges on, **Waves from one side** on | 5 (2 mm) to 11 (16 mm) |
+| `band_double_30.stl` | a thicker first wave: two layers, the band and one more | the second layer as a second wave: Floor fill along the waves on, floor fill first, Floor speed 2 | 17 min + the second |
+
+The speed test rides on any of them: **Wave speed test: step** / **every** - e.g. Wave speed 2, step 4 every 5 mm lays the first 5 mm
+out from the post at 2 mm/s, the next 5 at 6, and so on (30 mm/s at the tip of `band_reach_40`). Where the band stops laying flat, the
+band before it is the fastest it takes. Measure out from the post's edge.
+
+Each post gets its own cap: straight strands from its back edge (or, free on two sides, from its middle out), rings on a round or cornered
+post. Where two bands meet, a strand within half a spacing of another is laid once.
